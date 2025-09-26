@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppFitLife.Domain", "AppUser.Domain\AppFitLife.Domain.csproj", "{50ACE563-0F61-4F2F-B491-B4E493A297CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppFitLife.Application", "AppFitLife.Application\AppFitLife.Application.csproj", "{259E2F01-A9A5-440D-883B-D003005143EA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{50ACE563-0F61-4F2F-B491-B4E493A297CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50ACE563-0F61-4F2F-B491-B4E493A297CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50ACE563-0F61-4F2F-B491-B4E493A297CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50ACE563-0F61-4F2F-B491-B4E493A297CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{259E2F01-A9A5-440D-883B-D003005143EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{259E2F01-A9A5-440D-883B-D003005143EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{259E2F01-A9A5-440D-883B-D003005143EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{259E2F01-A9A5-440D-883B-D003005143EA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {00EC467A-AD22-44C1-BD7E-F73C49C4ABAF}
+	EndGlobalSection
+EndGlobal
