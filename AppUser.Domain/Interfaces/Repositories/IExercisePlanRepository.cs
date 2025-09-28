@@ -7,7 +7,9 @@ using System.Threading.Tasks;
 namespace AppFitLife.Domain.Interfaces.Repositories
 {
     public interface IExercisePlanRepository<TEntity, TEntityID> 
-        : IAdd<TEntity>, ITransaction
+        : 
+        ICreate<TEntity>, 
+        ITransaction
     {
     }
 }

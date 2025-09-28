@@ -1,11 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36518.9 d17.14
+VisualStudioVersion = 17.14.36518.9
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppFitLife.Domain", "AppUser.Domain\AppFitLife.Domain.csproj", "{50ACE563-0F61-4F2F-B491-B4E493A297CC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppFitLife.Application", "AppFitLife.Application\AppFitLife.Application.csproj", "{259E2F01-A9A5-440D-883B-D003005143EA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppFitLife.Infrastructure.Data", "AppFitLife.Infrastructure.Data\AppFitLife.Infrastructure.Data.csproj", "{DF3BFB5F-70FD-47F5-9609-ADD355D1F385}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppFitLife.Infraestructure.API", "AppFitLife.Infraestructure.API\AppFitLife.Infraestructure.API.csproj", "{3136DA25-2E44-45A5-96EC-49C15469E0EB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +25,14 @@ Global
 		{259E2F01-A9A5-440D-883B-D003005143EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{259E2F01-A9A5-440D-883B-D003005143EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{259E2F01-A9A5-440D-883B-D003005143EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF3BFB5F-70FD-47F5-9609-ADD355D1F385}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF3BFB5F-70FD-47F5-9609-ADD355D1F385}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF3BFB5F-70FD-47F5-9609-ADD355D1F385}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF3BFB5F-70FD-47F5-9609-ADD355D1F385}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3136DA25-2E44-45A5-96EC-49C15469E0EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3136DA25-2E44-45A5-96EC-49C15469E0EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3136DA25-2E44-45A5-96EC-49C15469E0EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3136DA25-2E44-45A5-96EC-49C15469E0EB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

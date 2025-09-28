@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AppFitLife.Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,6 @@ namespace AppUser.Domain
 
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
-        public List<ExercisePlan> ExercisePlans { get; set; } = new List<ExercisePlan>();
+        public List<ExercisePlan> ExercisePlans { get; set; }
     }
 }

@@ -7,7 +7,13 @@ using System.Threading.Tasks;
 namespace AppFitLife.Domain.Interfaces.Repositories
 {
     public interface IBaseRepository<TEntity, TEntityID> 
-        : IAdd<TEntity>, IEdit<TEntity>, IDelete<TEntityID>, IGet<TEntity, TEntityID>, ITransaction
+        :
+        ICreate<TEntity>,
+        IUpdate<TEntity>,
+        IDelete<TEntityID>,
+        IGet<TEntity, TEntityID>,
+        IGetAllById<TEntity, TEntityID>,
+        ITransaction
     {
     }
 }

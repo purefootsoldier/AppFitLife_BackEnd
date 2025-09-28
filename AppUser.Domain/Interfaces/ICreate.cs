@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace AppFitLife.Domain.Interfaces
 {
-    public interface IAdd<TEntity>
+    public interface ICreate<TEntity>
     {
-        TEntity Add(TEntity entity);
+        TEntity Create(TEntity entity);
     }
 }

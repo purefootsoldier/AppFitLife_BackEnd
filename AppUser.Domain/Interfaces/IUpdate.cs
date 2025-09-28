@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace AppFitLife.Domain.Interfaces
 {
-    public interface IEdit<TEntity>
+    public interface IUpdate<TEntity>
     {
-        void Edit(TEntity entity);
+        void Update(TEntity entity);
     }
 }

@@ -8,38 +8,38 @@ using System.Threading.Tasks;
 
 namespace AppFitLife.Application.Interfaces.Services
 {
-    public class ExerciseService : IBaseService<Exercise, int>
+    public class ExerciseService : IBaseService<Exercise, Guid>
     {
-        private readonly IBaseRepository<Exercise, int> _repository;
-        public ExerciseService(IBaseRepository<Exercise, int> repository)
+        private readonly IBaseRepository<Exercise, Guid> _repository;
+
+        public ExerciseService(IBaseRepository<Exercise, Guid> repository)
         {
             _repository = repository;
         }
-        public Exercise Add(Exercise entity)
+
+        public Exercise Create(Exercise entity)
         {
             if (entity == null)
             {
                 throw new ArgumentNullException(nameof(entity), " el ejercicio es requerido");
             }
 
-            var resultExercise = _repository.Add(entity);
-            _repository.SaveChanges();
+            var resultExercise = _repository.Create(entity);
             return resultExercise;
         }
 
-        public void Delete(int EntityId)
+        public void Delete(Guid EntityId)
         {
             _repository.Delete(EntityId);
-            _repository.SaveChanges();
         }
 
-        public void Edit(Exercise entity)
+        public void Update(Exercise entity)
         {
             if (entity == null)
             {
-                throw new ArgumentNullException(nameof(entity), " el ejercicio es requerido para ser editado");
+                throw new ArgumentNullException(nameof(entity), " el ejercicio es requerido para ser actualizado");
             }
-            _repository.Edit(entity);
+            _repository.Update(entity);
             _repository.SaveChanges();
         }
 
@@ -48,7 +48,12 @@ namespace AppFitLife.Application.Interfaces.Services
             return _repository.GetAll();
         }
 
-        public Exercise GetById(int entityID)
+        public List<Exercise> GetAllById(Guid id)
+        {
+            return _repository.GetAllById(id);
+        }
+
+        public Exercise GetById(Guid entityID)
         {
             return _repository.GetById(entityID);
         }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AppUser.Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,7 @@ namespace AppFitLife.Domain
 {
     public class Exercise
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
         public string Name { get; set; }
 
@@ -20,7 +21,7 @@ namespace AppFitLife.Domain
 
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
-        public int ExercisePlanId { get; set; }
+        public Guid ExercisePlanId { get; set; }
 
     }
 }
