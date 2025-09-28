@@ -1,6 +1,7 @@
 ﻿using AppFitLife.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,20 +10,33 @@ namespace AppUser.Domain
 {
     public class User
     {
-        public int Id { get; set; }
+        [Key]
+        public Guid Id { get; set; }
 
-        public string Username { get; set; }
+        [Required]
+        public string FirstName { get; set; } = null!;
+        [Required]
+        public string LastName { get; set; } = null!;
 
-        public string Email { get; set; }
+        public string? Username { get; set; } = null!;
 
-        public string Password { get; set; }
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = null!;
 
-        public List<DateTime> TrainingDays { get; set; }
+        [Required]
+        public byte[] Password { get; set; } = null!;
 
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public float? Weight { get; set; }
 
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+        public float? Height { get; set; }
 
-        public List<ExercisePlan> ExercisePlans { get; set; }
+        public int? Age { get; set; }
+
+        public DateTime? CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public DateTime? UpdatedAt { get; set; } = DateTime.UtcNow;
+
+        public List<ExercisePlan>? ExercisePlans { get; set; }
     }
 }

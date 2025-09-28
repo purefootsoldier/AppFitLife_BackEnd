@@ -1,6 +1,8 @@
 ﻿using AppUser.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,11 +11,12 @@ namespace AppFitLife.Domain
 {
     public class Exercise
     {
+        [Key]
         public Guid Id { get; set; }
+        [Required]
+        public string Name { get; set; } = null!;
 
-        public string Name { get; set; }
-
-        public string Description { get; set; }
+        public string Description { get; set; } = null!;
 
         public DateTime StartTime { get; set; }
 
@@ -21,6 +24,8 @@ namespace AppFitLife.Domain
 
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
+        [Required]
+        [ForeignKey(nameof(ExercisePlan))]
         public Guid ExercisePlanId { get; set; }
 
     }
