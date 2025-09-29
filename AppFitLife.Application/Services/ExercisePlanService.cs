@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using AppFitLife.Application.Interfaces;
 using AppFitLife.Domain;
 using AppFitLife.Domain.Interfaces.Repositories;
 using AppUser.Domain;
-namespace AppFitLife.Application.Interfaces.Service
+namespace AppFitLife.Application.Services
 {
     public class ExercisePlanService : IBaseService<ExercisePlan, Guid>
     {

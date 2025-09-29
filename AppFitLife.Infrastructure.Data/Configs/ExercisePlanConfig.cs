@@ -15,10 +15,16 @@ namespace AppFitLife.Infrastructure.Data.Configs
         {
             builder.ToTable("ExercisePlans");
             builder.HasKey(exercisePlan => exercisePlan.Id);
+            
+            builder.HasOne(exercisePlan => exercisePlan.User)
+                   .WithMany(user => user.ExercisePlans)
+                   .HasForeignKey(exercisePlan => exercisePlan.UserId)
+                   .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasMany(exercisePlan => exercisePlan.Exercises)
-            .WithOne()
-            .HasForeignKey(exercise => exercise.ExercisePlanId);
+                   .WithOne()
+                   .HasForeignKey(exercise => exercise.ExercisePlanId)
+                   .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

@@ -16,6 +16,7 @@ namespace AppFitLife.Infrastructure.Data.Repositories
         {
             db = _db;
         }
+
         public ExercisePlan Create(ExercisePlan entity)
         {
             entity.Id = Guid.NewGuid();
@@ -82,7 +83,7 @@ namespace AppFitLife.Infrastructure.Data.Repositories
 
         public List<ExercisePlan> GetAllById(Guid id)
         {
-            throw new NotImplementedException();
+            return db.ExercisePlans.Where(e => e.UserId == id).ToList();
         }
     }
 }

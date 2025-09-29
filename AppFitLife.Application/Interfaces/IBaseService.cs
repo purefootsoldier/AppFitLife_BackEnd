@@ -8,7 +8,12 @@ using System.Threading.Tasks;
 namespace AppFitLife.Application.Interfaces
 {
    public interface IBaseService<TEntity, TEntityID> 
-        : ICreate<TEntity>, IUpdate<TEntity>, IDelete<TEntityID>, IGet<TEntity, TEntityID>, IGetAllById<TEntity, TEntityID>
+        : 
+        ICreate<TEntity>,
+        IUpdate<TEntity>,
+        IDelete<TEntityID>,
+        IGet<TEntity,TEntityID>,
+        IGetAllById<TEntity, TEntityID>
     {
     }
 }

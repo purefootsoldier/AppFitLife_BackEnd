@@ -1,4 +1,5 @@
-﻿using AppFitLife.Domain;
+﻿using AppFitLife.Application.Interfaces;
+using AppFitLife.Domain;
 using AppFitLife.Domain.Interfaces.Repositories;
 using System;
 using System.Collections.Generic;
@@ -6,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AppFitLife.Application.Interfaces.Services
+namespace AppFitLife.Application.Services
 {
     public class ExerciseService : IBaseService<Exercise, Guid>
     {

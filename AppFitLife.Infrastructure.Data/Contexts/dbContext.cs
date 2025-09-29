@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using AppFitLife.Domain;
 using AppFitLife.Infrastructure.Data.Configs;
+using AppUser.Domain;
 using Microsoft.EntityFrameworkCore;
 namespace AppFitLife.Infrastructure.Data.Contexts
 {
@@ -13,6 +14,7 @@ namespace AppFitLife.Infrastructure.Data.Contexts
 
         public DbSet<Exercise> Exercises { get; set; }
         public DbSet<ExercisePlan> ExercisePlans { get; set; }
+        public DbSet<User> Users { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -28,7 +30,8 @@ namespace AppFitLife.Infrastructure.Data.Contexts
 
             modelBuilder.ApplyConfiguration(new ExerciseConfig());
             modelBuilder.ApplyConfiguration(new ExercisePlanConfig());
-            
+            modelBuilder.ApplyConfiguration(new UserConfig());
+
         }
     }
 }
