@@ -1,6 +1,6 @@
 ﻿using AppFitLife.Application.Interfaces;
 using AppFitLife.Domain.Interfaces.Repositories;
-using AppUser.Domain;
+using AppFitLife.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;

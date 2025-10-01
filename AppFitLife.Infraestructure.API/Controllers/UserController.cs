@@ -1,5 +1,5 @@
 using AppFitLife.Application.DTOs;
-using AppUser.Domain;
+using AppFitLife.Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AppFitLife.Infrastructure.Data.Contexts;

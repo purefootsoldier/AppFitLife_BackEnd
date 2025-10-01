@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 using AppFitLife.Domain;
 using AppFitLife.Infrastructure.Data.Configs;
-using AppUser.Domain;
 using Microsoft.EntityFrameworkCore;
 namespace AppFitLife.Infrastructure.Data.Contexts
 {

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AppUser.Domain
+namespace AppFitLife.Domain
 {
     public class User
     {
