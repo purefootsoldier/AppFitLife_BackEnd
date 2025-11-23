@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using AppUser.Domain;
+using AppFitLife.Domain;
 using AppFitLife.Domain.Interfaces.Repositories;
 using AppFitLife.Infrastructure.Data.Contexts;
 using AppFitLife.Infrastructure.Data.Utils;

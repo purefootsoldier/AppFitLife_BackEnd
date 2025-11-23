@@ -1,4 +1,4 @@
-﻿using AppUser.Domain;
+﻿using AppFitLife.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;

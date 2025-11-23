@@ -12,9 +12,9 @@
   </ItemGroup>
 
   <ItemGroup>
+	<ProjectReference Include="..\AppFitLife.Domain\AppFitLife.Domain.csproj" />
     <ProjectReference Include="..\AppFitLife.Application\AppFitLife.Application.csproj" />
     <ProjectReference Include="..\AppFitLife.Infrastructure.Data\AppFitLife.Infrastructure.Data.csproj" />
-    <ProjectReference Include="..\AppUser.Domain\AppFitLife.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using AppFitLife.Application.Interfaces;
 using AppFitLife.Domain;
 using AppFitLife.Domain.Interfaces.Repositories;
-using AppUser.Domain;
 namespace AppFitLife.Application.Services
 {
     public class ExercisePlanService : IBaseService<ExercisePlan, Guid>
