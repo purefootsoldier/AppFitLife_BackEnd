@@ -58,22 +58,40 @@ namespace AppFitLife.Infraestructure.API.Controllers
                 return Forbid();
 
             var service = createService();
+
             var entity = new ExercisePlan
             {
                 Name = value.Name,
                 Description = value.Description,
                 TrainingDay = value.TrainingDay,
-                UserId = value.UserId
+                UserId = value.UserId,
+                Exercises = value.Exercises?.Select(e => new Exercise
+                {
+                    Id = e.id == Guid.Empty ? Guid.NewGuid() : e.id,
+                    Name = e.Name,
+                    Description = e.Description,
+                    StartTime = e.StartTime
+                }).ToList() ?? new List<Exercise>()
             };
             var created = service.Create(entity);
+
             var dto = new CreateExercisePlanDto
             {
                 Name = created.Name,
                 Description = created.Description,
                 TrainingDay = created.TrainingDay,
-                UserId = created.UserId
+                UserId = created.UserId,
+                Exercises = created.Exercises?.Select(e => new GetExerciseDto
+                {
+                    id = e.Id,
+                    Name = e.Name,
+                    Description = e.Description,
+                    StartTime = e.StartTime
+                }).ToList() ?? new List<GetExerciseDto>()
             };
+
             return CreatedAtAction(nameof(Get), new { id = dto.UserId }, dto);
+
         }
 
         // PUT api/<ExercisePlanController>/5
@@ -95,7 +113,14 @@ namespace AppFitLife.Infraestructure.API.Controllers
                 Name = value.Name,
                 Description = value.Description,
                 TrainingDay = value.TrainingDay,
-                UserId = value.UserId
+                UserId = value.UserId,
+                Exercises = value.Exercises?.Select(e => new Exercise
+                {
+                    Id = e.id == Guid.Empty ? Guid.NewGuid() : e.id,
+                    Name = e.Name,
+                    Description = e.Description,
+                    StartTime = e.StartTime
+                }).ToList() ?? new List<Exercise>()
             };
             service.Update(entity);
             return NoContent();
@@ -110,11 +135,11 @@ namespace AppFitLife.Infraestructure.API.Controllers
             if (plan == null)
                 return NotFound();
 
-            // Get current user ID from JWT claims
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userIdClaim == null || plan.UserId.ToString() != userIdClaim)
                 return Forbid();
 
+            // Elimina también los ejercicios asociados si tu lógica lo requiere
             service.Delete(id);
             return NoContent();
         }

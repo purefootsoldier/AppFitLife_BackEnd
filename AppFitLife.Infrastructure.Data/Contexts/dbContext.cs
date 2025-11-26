@@ -19,7 +19,7 @@ namespace AppFitLife.Infrastructure.Data.Contexts
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=FitLife;Username=fitadmin;Password=FitPass-64;");
+                optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=FitLife;Username=postgres;Password=alu:v125;");
             }
         }
 

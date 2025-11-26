@@ -1,6 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
-
+using AppFitLife.Application.DTOs;
 namespace AppFitLife.Application.DTOs
 {
     public class CreateExercisePlanDto
@@ -13,6 +13,9 @@ namespace AppFitLife.Application.DTOs
 
         [Required]
         public DateOnly TrainingDay { get; set; }
+
+        [Required]
+        public List<GetExerciseDto> Exercises { get; set; } = new List<GetExerciseDto>();
 
         [Required]
         public Guid UserId { get; set; }

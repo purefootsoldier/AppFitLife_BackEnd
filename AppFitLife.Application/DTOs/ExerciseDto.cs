@@ -25,7 +25,6 @@ namespace AppFitLife.Application.DTOs
     }
     public class GetExerciseDto
     {
-        [Required]
         public Guid id { get; set; }
 
         [Required]
