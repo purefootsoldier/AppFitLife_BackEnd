@@ -35,8 +35,5 @@ namespace AppFitLife.Application.DTOs
 
         [Required]
         public DateTime StartTime { get; set; }
-
-        [Required]
-        public Guid UserId { get; set; }
     }
 }

@@ -6,6 +6,7 @@ using AppFitLife.Infrastructure.Data.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using AppFitLife.Application.DTOs;
 using System.Security.Claims;
+using System.IdentityModel.Tokens.Jwt;
 
 namespace AppFitLife.Infraestructure.API.Controllers
 {
@@ -53,8 +54,12 @@ namespace AppFitLife.Infraestructure.API.Controllers
         [HttpPost]
         public ActionResult<CreateExercisePlanDto> Post([FromBody] CreateExercisePlanDto value)
         {
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (userIdClaim == null || value.UserId.ToString() != userIdClaim)
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                              ?? User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+            if (userIdClaim == null)
+                return Forbid();
+
+            if (!Guid.TryParse(userIdClaim, out var userId))
                 return Forbid();
 
             var service = createService();
@@ -64,7 +69,7 @@ namespace AppFitLife.Infraestructure.API.Controllers
                 Name = value.Name,
                 Description = value.Description,
                 TrainingDay = value.TrainingDay,
-                UserId = value.UserId,
+                UserId = userId,
                 Exercises = value.Exercises?.Select(e => new Exercise
                 {
                     Id = e.id == Guid.Empty ? Guid.NewGuid() : e.id,
@@ -90,8 +95,7 @@ namespace AppFitLife.Infraestructure.API.Controllers
                 }).ToList() ?? new List<GetExerciseDto>()
             };
 
-            return CreatedAtAction(nameof(Get), new { id = dto.UserId }, dto);
-
+            return CreatedAtAction(nameof(Get), new { userId = dto.UserId }, dto);
         }
 
         // PUT api/<ExercisePlanController>/5
