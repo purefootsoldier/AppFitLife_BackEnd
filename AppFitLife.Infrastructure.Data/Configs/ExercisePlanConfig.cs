@@ -22,7 +22,7 @@ namespace AppFitLife.Infrastructure.Data.Configs
                    .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasMany(exercisePlan => exercisePlan.Exercises)
-                   .WithOne()
+                   .WithOne(exercisePlan => exercisePlan.ExercisePlan)
                    .HasForeignKey(exercise => exercise.ExercisePlanId)
                    .OnDelete(DeleteBehavior.Cascade);
         }

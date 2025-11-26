@@ -28,5 +28,6 @@ namespace AppFitLife.Domain
         [ForeignKey(nameof(ExercisePlan))]
         public Guid ExercisePlanId { get; set; }
 
+        public ExercisePlan ExercisePlan { get; set; } = null!;
     }
 }

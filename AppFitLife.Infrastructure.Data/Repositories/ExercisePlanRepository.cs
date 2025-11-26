@@ -1,12 +1,12 @@
-﻿using System;
+﻿using AppFitLife.Domain;
+using AppFitLife.Domain.Interfaces.Repositories;
+using AppFitLife.Infrastructure.Data.Contexts;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-using AppFitLife.Domain;
-using AppFitLife.Domain.Interfaces.Repositories;
-using AppFitLife.Infrastructure.Data.Contexts;
 namespace AppFitLife.Infrastructure.Data.Repositories
 {
     public class ExercisePlanRepository : IBaseRepository<ExercisePlan, Guid>
@@ -83,7 +83,10 @@ namespace AppFitLife.Infrastructure.Data.Repositories
 
         public List<ExercisePlan> GetAllById(Guid id)
         {
-            return db.ExercisePlans.Where(e => e.UserId == id).ToList();
+            return db.ExercisePlans
+                .Where(e => e.UserId == id)
+                .Include(e => e.Exercises)
+                .ToList();
         }
     }
 }
