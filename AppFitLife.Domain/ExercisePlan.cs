@@ -3,12 +3,16 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AppFitLife.Domain
 {
+    public enum ExercisePlanStatus
+    {
+        Pendiente,
+        Completado,
+        Atrasado
+    }
+
     public class ExercisePlan
     {
         [Key]
@@ -27,11 +31,16 @@ namespace AppFitLife.Domain
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
         [Required]
+        public ExercisePlanStatus Status { get; set; } = ExercisePlanStatus.Pendiente;
+
+        [Required]
         [ForeignKey(nameof(User))]
         public Guid UserId { get; set; }
 
         public List<Exercise>? Exercises { get; set; }
 
         public User User { get; set; } = null!;
+
+        
     }
 }

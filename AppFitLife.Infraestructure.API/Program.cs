@@ -1,10 +1,12 @@
+using AppFitLife.Infrastructure.Data.Contexts;
+using AppFitLife.Infrastructure.Data.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using Microsoft.OpenApi.Models;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
-
 // JWT Authentication configuration
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -35,6 +37,7 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddHostedService<ExercisePlanStatusBackgroundService>();
 builder.Services.AddSwaggerGen(options =>
 {
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -61,7 +64,8 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
-
+builder.Services.AddDbContext<dbContext>(options =>
+    options.UseNpgsql("Host=localhost;Port=5432;Database=FitLife;Username=fitadmin;Password=FitPass-64;"));
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

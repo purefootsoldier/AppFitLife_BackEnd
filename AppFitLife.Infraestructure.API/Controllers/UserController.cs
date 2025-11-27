@@ -18,16 +18,17 @@ namespace AppFitLife.Infraestructure.API.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
+        private readonly dbContext db;
         private readonly IConfiguration _config;
 
-        public UserController(IConfiguration config)
+        public UserController(IConfiguration config, dbContext database)
         {
             _config = config;
+            db = database;
         }
 
         private AuthService CreateService()
         {
-            dbContext db = new dbContext();
             UserRepository repository = new UserRepository(db);
             AuthService service = new AuthService(repository);
             return service;

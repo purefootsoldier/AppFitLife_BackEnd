@@ -15,9 +15,14 @@ namespace AppFitLife.Infraestructure.API.Controllers
     [Authorize]
     public class ExercisePlanController : ControllerBase
     {
+        private readonly dbContext db;
+
+        public ExercisePlanController(dbContext database)
+        {
+            db = database;
+        }
         ExercisePlanService createService()
         {
-            dbContext db = new dbContext();
             ExercisePlanRepository repository = new ExercisePlanRepository(db);
             ExercisePlanService service = new ExercisePlanService(repository);
             return service;
